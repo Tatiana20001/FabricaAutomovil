@@ -110,10 +110,10 @@ public Automovil(String marca, int modelo, double motor, TipoDeCombustible tipoD
     public void setVelocidadActual(double velocidadActual) {
         this.velocidadActual = velocidadActual;
     }
-    
+    //No se debe acelerar mas alla de la velocidad maxima permitida
     public void acelerar(double aumentarVelo){
         if(aumentarVelo<0){
-        System.out.println("El aumento de velocidad debe ser positivo");
+        System.out.println("El aumnto de velocidad debe ser positivo");
         return;
         }
         if(velocidadActual==velocidadMax){
@@ -127,6 +127,7 @@ public Automovil(String marca, int modelo, double motor, TipoDeCombustible tipoD
             velocidadActual=velocidadActual+aumentarVelo;
         }
     }
+    //No es posible desacelerar una velocidad negativa
     public void desacelerar(double disminuirVelo){
         if(disminuirVelo<0){
             System.out.println("La disminucion debe ser positiva");
@@ -139,9 +140,11 @@ public Automovil(String marca, int modelo, double motor, TipoDeCombustible tipoD
             System.out.println("No se puede tener una velocidad negativa, la velocidad actual se restablecio a 0");
         }
     }    
+    //Colocar la velocidad en 0
     public void frenar() {
         velocidadActual=0;
     }
+    //Cociente entr la distancia y velocidad actual
     public double calcuTiempoLlegada(double distancia){
         if(distancia<0){
             System.out.println("La distanciaa no puede ser negativa");
